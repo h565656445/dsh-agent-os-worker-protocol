@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermes-harness/schemas/agent_os_worker_request.schema.json",
+  "title": "Agent OS Worker Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capability",
+    "objective",
+    "context",
+    "requested_outputs",
+    "permissions_requested"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "capability": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+    "objective": { "type": "string", "minLength": 1 },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slot", "path"],
+        "properties": {
+          "slot": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$" },
+          "path": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "requested_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$" }
+    },
+    "permissions_requested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["output_write", "network", "side_effects"],
+      "properties": {
+        "output_write": { "const": true },
+        "network": { "type": "boolean" },
+        "side_effects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["publish", "delete", "payment", "account_change", "core_rule_change"] }
+        }
+      }
+    }
+  }
+}
